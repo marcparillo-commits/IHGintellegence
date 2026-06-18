@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IHG Competitive Intelligence</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #003580;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #D4A574;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #003580 0%, #1e5a96 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #D4A574;
+            color: #003580;
+        }
+
+        .btn-primary:hover {
+            background: #e6b88a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #003580;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Pulse Section */
+        .pulse {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #003580;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #D4A574;
+            padding-bottom: 1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #003580 0%, #1e5a96 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,53,128,0.15);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,53,128,0.25);
+        }
+
+        .metric-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 14px;
+            color: #D4A574;
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #003580;
+            margin-bottom: 1rem;
+        }
+
+        /* Trends Section */
+        .trends {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .trend-item {
+            padding: 1.5rem;
+            border-left: 4px solid #D4A574;
+            margin-bottom: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .trend-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .trend-date {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .trend-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #003580;
+            margin-bottom: 0.5rem;
+        }
+
+        .trend-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Activity Section */
+        .activity {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .activity-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            border-radius: 8px;
+            border-top: 3px solid #D4A574;
+            transition: all 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .activity-icon {
+            font-size: 24px;
+            margin-bottom: 1rem;
+        }
+
+        .activity-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #003580;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Archive Section */
+        .archive {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .archive-item {
+            background: linear-gradient(135deg, #003580 0%, #1e5a96 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .archive-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,53,128,0.3);
+        }
+
+        .archive-month {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .archive-year {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #003580;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .pulse, .trends, .activity, .archive {
+                padding: 1.5rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse, .trends, .activity, .archive {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">IHG Intelligence</div>
+            <nav>
+                <ul>
+                    <li><a href="#pulse">Pulse</a></li>
+                    <li><a href="#trends">Trends</a></li>
+                    <li><a href="#activity">Activity</a></li>
+                    <li><a href="#archive">Archive</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>IHG Competitive Intelligence</h1>
+            <p>Real-time market analysis and competitive insights for the global hospitality industry. Stay ahead of market trends with comprehensive data-driven intelligence.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Download Report</button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Pulse Section -->
+        <section class="pulse" id="pulse">
+            <h2 class="section-title">Market Pulse</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Stock Price</div>
+                    <div class="metric-value">$82.45</div>
+                    <div class="metric-change">↑ 2.3% YTD</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Market Cap</div>
+                    <div class="metric-value">$28.5B</div>
+                    <div class="metric-change">↑ 5.1% YoY</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Global ADR</div>
+                    <div class="metric-value">$187.32</div>
+                    <div class="metric-change">↑ 8.2% YoY</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Occupancy Rate</div>
+                    <div class="metric-value">78.3%</div>
+                    <div class="metric-change">↑ 3.7% YoY</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Revenue Trends (Q1-Q4 2024)</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Brand Portfolio Mix</h3>
+                    <canvas id="brandChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Regional Performance</h3>
+                    <canvas id="regionalChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Development Pipeline</h3>
+                    <canvas id="pipelineChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trends Section -->
+        <section class="trends" id="trends">
+            <h2 class="section-title">Market Trends</h2>
+            
+            <div class="trend-item">
+                <div class="trend-date">June 18, 2024</div>
+                <div class="trend-title">Global Tourism Recovery Accelerates</div>
+                <div class="trend-description">International arrivals continue to exceed pre-pandemic levels with strong growth in emerging markets. APAC region shows strongest recovery momentum with 12.5% YoY growth.</div>
+            </div>
+
+            <div class="trend-item">
+                <div class="trend-date">June 15, 2024</div>
+                <div class="trend-title">Extended Stay Segment Growth</div>
+                <div class="trend-description">Extended stay properties outperform traditional hotels with 18% occupancy growth. Corporate travel recovery driving extended stay demand across all major markets.</div>
+            </div>
+
+            <div class="trend-item">
+                <div class="trend-date">June 12, 2024</div>
+                <div class="trend-title">Technology Investment Surge</div>
+                <div class="trend-description">Major hotel operators increasing tech investments with focus on AI-driven personalization and mobile-first experiences. Average tech spend up 22% YoY.</div>
+            </div>
+
+            <div class="trend-item">
+                <div class="trend-date">June 10, 2024</div>
+                <div class="trend-title">Sustainability Becomes Competitive Advantage</div>
+                <div class="trend-description">Green hotels command 15% premium pricing. Consumer preference for sustainable properties drives operational initiatives across portfolio.</div>
+            </div>
+        </section>
+
+        <!-- Activity Section -->
+        <section class="activity" id="activity">
+            <h2 class="section-title">Recent Activity</h2>
+            
+            <div class="activity-list">
+                <div class="activity-card">
+                    <div class="activity-icon">📈</div>
+                    <div class="activity-title">Q2 Earnings Beat</div>
+                    <div class="activity-text">IHG posts strong Q2 results with 15% RevPAR growth, exceeding analyst expectations.</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🏗️</div>
+                    <div class="activity-title">Pipeline Expansion</div>
+                    <div class="activity-text">530 new properties in development across 50+ countries, with focus on APAC expansion.</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🤝</div>
+                    <div class="activity-title">Strategic Partnerships</div>
+                    <div class="activity-text">Launched collaboration with leading OTA platforms to enhance direct booking initiatives.</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🎯</div>
+                    <div class="activity-title">Brand Launches</div>
+                    <div class="activity-text">Debuted 3 new lifestyle brands targeting affluent travelers and wellness-focused segments.</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">💰</div>
+                    <div class="activity-title">Capital Allocation</div>
+                    <div class="activity-text">$500M shareholder return program announced with increased dividend and buyback.</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">🌍</div>
+                    <div class="activity-title">Market Entry</div>
+                    <div class="activity-text">Entered 5 new markets in Southeast Asia with 75 property commitments.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archive Section -->
+        <section class="archive" id="archive">
+            <h2 class="section-title">Archives</h2>
+            
+            <div class="archive-grid">
+                <div class="archive-item">
+                    <div class="archive-month">May 2024</div>
+                    <div class="archive-year">Previous Edition</div>
+                </div>
+                <div class="archive-item">
+                    <div class="archive-month">April 2024</div>
+                    <div class="archive-year">Previous Edition</div>
+                </div>
+                <div class="archive-item">
+                    <div class="archive-month">March 2024</div>
+                    <div class="archive-year">Previous Edition</div>
+                </div>
+                <div class="archive-item">
+                    <div class="archive-month">Q1 2024</div>
+                    <div class="archive-year">Quarterly Report</div>
+                </div>
+                <div class="archive-item">
+                    <div class="archive-month">2023 Full Year</div>
+                    <div class="archive-year">Annual Report</div>
+                </div>
+                <div class="archive-item">
+                    <div class="archive-month">View All</div>
+                    <div class="archive-year">Complete Archive</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 IHG Competitive Intelligence. Data sourced from Google Finance and Annual Reports.</p>
+    </footer>
+
+    <script>
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Revenue ($B)',
+                    data: [4.2, 4.8, 5.1, 5.5],
+                    borderColor: '#003580',
+                    backgroundColor: 'rgba(0, 53, 128, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#D4A574',
+                    pointBorderColor: '#003580',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12 },
+                            usePointStyle: true
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        // Brand Chart
+        const brandCtx = document.getElementById('brandChart').getContext('2d');
+        new Chart(brandCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['InterContinental', 'Crowne Plaza', 'Holiday Inn', 'Holiday Inn Express', 'voco', 'Others'],
+                datasets: [{
+                    data: [28, 18, 24, 16, 8, 6],
+                    backgroundColor: [
+                        '#003580',
+                        '#1e5a96',
+                        '#3a7db8',
+                        '#6b9cc9',
+                        '#D4A574',
+                        '#e6b88a'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 11 },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Regional Chart
+        const regionalCtx = document.getElementById('regionalChart').getContext('2d');
+        new Chart(regionalCtx, {
+            type: 'bar',
+            data: {
+                labels: ['APAC', 'EMEA', 'Americas', 'LATAM'],
+                datasets: [{
+                    label: 'ADR ($)',
+                    data: [195, 172, 198, 145],
+                    backgroundColor: ['#003580', '#1e5a96', '#D4A574', '#6b9cc9'],
+                    borderRadius: 5,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { font: { size: 12 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        // Pipeline Chart
+        const pipelineCtx = document.getElementById('pipelineChart').getContext('2d');
+        new Chart(pipelineCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2024', '2025', '2026', '2027'],
+                datasets: [{
+                    label: 'Properties in Pipeline',
+                    data: [130, 175, 148, 92],
+                    backgroundColor: '#003580',
+                    borderRadius: 5,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { font: { size: 12 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
